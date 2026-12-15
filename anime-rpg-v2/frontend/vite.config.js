@@ -4,8 +4,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: true,
-    allowedHosts: true,
+    // Bind to loopback only. The dev server is not meant to be exposed on a LAN
+    // or the internet; use a VPN or an authenticating reverse proxy if needed.
+    host: '127.0.0.1',
     port: 5173,
     proxy: {
       '/api': {

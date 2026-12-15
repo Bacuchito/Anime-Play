@@ -5,7 +5,7 @@ Build your own worlds, characters and long-running campaigns with a model of you
 
 [![CI](https://github.com/Bacuchito/Anime-Play/actions/workflows/ci.yml/badge.svg)](https://github.com/Bacuchito/Anime-Play/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](#tech-stack)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)](#tech-stack)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?style=flat-square&logo=fastapi&logoColor=white)](#tech-stack)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](#tech-stack)
 [![SQLite](https://img.shields.io/badge/Storage-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](#tech-stack)
 
@@ -32,13 +32,13 @@ The project is intentionally **empty by design**. No demo worlds, characters, co
 - **Optional gacha system** – world-scoped banners, pull history, drop rates and pity mechanics.
 - **Multiple LLM providers** – OpenAI, OpenRouter, Anthropic, Google Gemini, NVIDIA NIM, Ollama and OmniRoute-compatible local gateways.
 - **Local data store** – SQLite via `aiosqlite`; uploads are stored under `anime-rpg-v2/data/uploads`.
-- **Security defaults** – optional API-key guard, per-IP rate limiting, CORS restricted to the local dev server, image-upload validation and SSRF checks for custom base URLs.
+- **Security defaults** – optional API-key guard, per-IP rate limiting on LLM endpoints, CORS restricted to the local dev server, loopback-only Vite dev server, image-upload validation and SSRF checks for custom base URLs.
 
 ## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18, Vite 5, Tailwind CSS 3, React Router, Lucide |
+| Frontend | React 18, Vite 7, Tailwind CSS 3, React Router 7, Lucide |
 | Backend | Python 3.11+, FastAPI, Pydantic, `aiosqlite` |
 | LLM transport | Async SSE streaming with provider adapters (OpenAI-compatible, Anthropic, Ollama) |
 | Storage | SQLite (local file) and local image uploads |
@@ -69,7 +69,7 @@ The project is intentionally **empty by design**. No demo worlds, characters, co
 ### Requirements
 
 - Python 3.11+
-- Node.js 18+ (Node 20/22 recommended)
+- Node.js 20.19+ or 22.12+ (Node 22 LTS recommended)
 - Optional: an API key for one of the supported LLM providers, or a running Ollama instance
 
 ### 1. Backend
@@ -130,7 +130,7 @@ The backend reads optional values from `anime-rpg-v2/backend/.env` (see [`.env.e
 | `ANIMERPG_API_KEY` | Optional API key required on every request (`X-API-Key` header) |
 | `ANIMERPG_RATE_LIMIT` | Requests per minute per IP, default `30` |
 
-If the backend is reachable from another machine, set `ANIMERPG_API_KEY` and provide the same value to the frontend as `VITE_ANIMERPG_API_KEY` (see [`anime-rpg-v2/frontend/.env.example`](anime-rpg-v2/frontend/.env.example)).
+The Vite dev server is intentionally bound to `127.0.0.1`. Do not expose it to a LAN or the internet; for remote access use a VPN or an authenticating reverse proxy. The optional `ANIMERPG_API_KEY` is a lightweight shared-secret guard for trusted clients, not user authentication. When the frontend is built with `VITE_ANIMERPG_API_KEY`, that value is part of the client bundle. See [SECURITY.md](SECURITY.md) for the deployment caveats.
 
 > **API keys entered through the UI are stored in the local SQLite database.** Do not commit `anime-rpg-v2/data/` or a real `.env` file. Both are gitignored.
 
@@ -148,6 +148,7 @@ The suite runs with the standard `unittest` runner and needs no database or LLM 
 ```text
 .
 ├── README.md
+├── SECURITY.md
 └── anime-rpg-v2/
     ├── backend/
     │   ├── main.py            # FastAPI entry point

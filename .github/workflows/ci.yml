@@ -30,7 +30,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   frontend-build:
-    name: Frontend build (Node 20)
+    name: Frontend build (Node 22)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -40,7 +40,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: anime-rpg-v2/frontend/package-lock.json
 
