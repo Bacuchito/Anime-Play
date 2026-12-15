@@ -1,0 +1,417 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: rgba(226, 184, 104, 0.2);
+    color: #ffffff;
+  }
+
+  body {
+    background-color: #0a0c14;
+    color: #ded9cd;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    letter-spacing: 0.005em;
+    text-rendering: optimizeLegibility;
+    padding-bottom: env(safe-area-inset-bottom);
+    caret-color: #e2b868;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+  }
+
+  .font-title {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1c1f2e;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #282d42;
+  }
+}
+
+/* Discreet luxury scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 184, 104, 0.25) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 184, 104, 0.45);
+}
+
+@layer components {
+  /* Ultra-sleek Glassmorphism panel */
+  .dialog-glass {
+    background: rgba(18, 19, 28, 0.88);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  /* Glass panel utility */
+  .glass-panel {
+    background: rgba(20, 21, 33, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Narrator text styling — light novel prose */
+  .narrator-text {
+    color: #d6d0c2;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  /* Dialog text styling — crisp readability in warm ivory */
+  .dialog-text {
+    color: #f7f5ed;
+    font-size: 1.03rem;
+    line-height: 1.85;
+    font-weight: 600;
+  }
+
+  /* Accent button */
+  .btn-accent {
+    @apply bg-accent hover:bg-accent-hover active:scale-95 text-obsidian-deep font-semibold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer select-none shadow-sm text-xs tracking-wide;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply border border-white/[0.08] hover:border-white/20 active:scale-95 text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.07] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer select-none;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-[#0e101a] border border-white/[0.07] rounded-xl shadow-md;
+  }
+
+  /* Área táctil mínima. 44x44 px según Apple HIG y WCAG 2.5.5.
+     Solo se activa con puntero grueso (dedo), así que la composición de
+     escritorio no cambia. El icono visible no crece: crece la caja
+     interactiva. min-height gana a la altura fija h-8 del botón. */
+  @media (pointer: coarse) {
+    .tap-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* Interactive card with lift */
+  .card-interactive {
+    @apply transition-all duration-200 hover:border-white/15 hover:shadow-lg;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply bg-obsidian-raised border border-white/10 rounded-lg px-3 py-2 text-slate-100 placeholder-zinc-500 focus:outline-none focus:border-accent/60 transition-colors duration-150;
+  }
+
+  /* Sleek Dark Mode Sliders (No blinding white tracks) */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #1c1f2e !important;
+    height: 4px;
+    border-radius: 9999px;
+    outline: none;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e2b868;
+    cursor: pointer;
+    border: 2px solid #0a0c14;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: #edd38c;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e2b868;
+    cursor: pointer;
+    border: 2px solid #0a0c14;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s ease;
+  }
+
+  input[type="range"]::-moz-range-track {
+    background: #1c1f2e !important;
+    height: 4px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* En pantalla táctil el pulgar de 14px es imposible de agarrar.
+     Sube a 24px y el carril a 8px. Un pulgar de 44px quedaría
+     desproporcionado en un control deslizante. */
+  @media (pointer: coarse) {
+    input[type="range"] {
+      height: 8px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+    }
+  }
+
+  /* JRPG Chamfer cut polygons */
+  .jrpg-chamfer {
+    clip-path: polygon(
+      0 10px,
+      10px 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
+  }
+
+  .jrpg-chamfer-top-right {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+
+  .jrpg-chamfer-bottom-right {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+
+  /* Clean Dark Surface Panel */
+  .jrpg-panel {
+    background: rgba(17, 19, 31, 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Refined Minimal Nameplate */
+  .jrpg-nameplate {
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* Illuminated JRPG typing cursor */
+  .typing-cursor::after {
+    content: '❘';
+    color: #e2b868;
+    font-weight: 400;
+    margin-left: 3px;
+    animation: blink 0.8s ease-in-out infinite;
+    text-shadow: 0 0 8px rgba(226, 184, 104, 0.7);
+  }
+
+  /* Card with subtle hover border */
+  .card-gradient-border {
+    position: relative;
+    background: #0e101a;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+  }
+  .card-gradient-border:hover {
+    border-color: rgba(226, 184, 104, 0.35);
+  }
+  .card-gradient-border > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Toast notification */
+  .toast-rpg {
+    @apply fixed z-[60] flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs font-bold backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] border;
+    animation: slideInRight 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes itemAppear {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0)   scale(1); }
+  }
+
+  @keyframes heroSlideNext {
+    0% {
+      opacity: 0.15;
+      transform: translateX(48px) scale(0.92) rotate(3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes heroSlidePrev {
+    0% {
+      opacity: 0.15;
+      transform: translateX(-48px) scale(0.92) rotate(-3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes heroTextSlide {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-hero-next {
+    animation: heroSlideNext 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-hero-prev {
+    animation: heroSlidePrev 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-hero-text {
+    animation: heroTextSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    color: #ffffff;
+  }
+
+  .text-gradient-gold {
+    color: #e2b868;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .item-stagger-1 { animation-delay: 0ms; }
+  .item-stagger-2 { animation-delay: 60ms; }
+  .item-stagger-3 { animation-delay: 120ms; }
+  .item-stagger-4 { animation-delay: 180ms; }
+  .item-stagger-5 { animation-delay: 240ms; }
+
+  /* Defer off-screen message rendering calculations for fast scrolling & typing */
+  .message-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 140px;
+  }
+}
+
+/* ─── Reducción de movimiento (prefers-reduced-motion) ────────────────────────
+   Apaga el movimiento continuo y el de gran desplazamiento.
+   Conserva la retroalimentación de estado: pulsación, hover y foco siguen
+   respondiendo. No se usa un apagado global de 0.01ms porque destruiría esa
+   retroalimentación. Colocado al final para ganar la cascada a las utilidades
+   animate-* de Tailwind, que tienen la misma especificidad. */
+@media (prefers-reduced-motion: reduce) {
+  /* Bucles decorativos infinitos. Quedan congelados en su estado final. */
+  .animate-ping,
+  .animate-bounce,
+  .animate-pulse,
+  .typing-cursor::after {
+    animation: none;
+  }
+
+  /* Entradas y transiciones con desplazamiento lateral o rotación.
+     Aparecen en su posición final sin recorrido. */
+  .animate-hero-next,
+  .animate-hero-prev,
+  .animate-hero-text,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-slide-in-right,
+  .animate-item-appear {
+    animation-duration: 1ms;
+  }
+
+  /* El cursor de escritura deja de parpadear pero sigue marcando la posición. */
+  .typing-cursor::after {
+    opacity: 1;
+  }
+
+  /* El desplazamiento suave pasa a ser instantáneo. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Los desplazamientos de hover que mueven elementos grandes se anulan.
+     La respuesta de color y borde se mantiene. */
+  .group:hover .group-hover\:scale-\[1\.01\],
+  .group:hover .group-hover\:scale-105 {
+    transform: none;
+  }
+}
+
